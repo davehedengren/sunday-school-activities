@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Pearl Run – Host</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- ── Setup Screen ────────────────────────────────────────────────────── -->
+  <div class="host-container" id="setup-screen">
+    <div class="host-header">
+      <div class="host-title">Pearl Run</div>
+      <span class="host-phase-badge lobby">Host Mode</span>
+    </div>
+
+    <div class="config-panel">
+      <h3>Game Settings</h3>
+      <div class="config-row">
+        <label>Round Length</label>
+        <select id="cfg-round-length">
+          <option value="180">3 min</option>
+          <option value="300">5 min</option>
+          <option value="360" selected>6 min</option>
+          <option value="480">8 min</option>
+        </select>
+      </div>
+      <div class="config-row">
+        <label>Inventory Slots</label>
+        <select id="cfg-inventory">
+          <option value="4">4</option>
+          <option value="6" selected>6</option>
+          <option value="8">8</option>
+        </select>
+      </div>
+      <div class="config-row">
+        <label>Offer Interval</label>
+        <select id="cfg-offer-interval">
+          <option value="8000">8 sec</option>
+          <option value="10000" selected>10 sec</option>
+          <option value="12000">12 sec</option>
+          <option value="15000">15 sec</option>
+        </select>
+      </div>
+      <div class="config-row">
+        <label>Pearl Events At</label>
+        <input type="text" id="cfg-pearl-times" value="120,240" style="width:120px">
+      </div>
+      <div class="config-row">
+        <label>Mystery Pearl</label>
+        <input type="checkbox" id="cfg-mystery-pearl" style="width:auto;cursor:pointer;">
+      </div>
+    </div>
+
+    <button class="btn btn-primary" id="create-room-btn" style="width:100%;margin-bottom:20px;">Create Room</button>
+  </div>
+
+  <!-- ── Dashboard (hidden until room created) ───────────────────────────── -->
+  <div class="host-container" id="dashboard-screen" style="display:none;">
+    <div class="host-header">
+      <div class="host-title">Pearl Run</div>
+      <span class="host-phase-badge" id="phase-badge">Lobby</span>
+    </div>
+
+    <div class="host-code" id="host-room-code"></div>
+    <div class="share-room">Share this link with players <a id="join-link" href="/"></a></div>
+
+    <div class="host-timer-display" id="host-timer">--:--</div>
+
+    <div class="host-stats-grid">
+      <div class="host-stat-card">
+        <div class="stat-value" id="stat-players">0</div>
+        <div class="stat-label">Players</div>
+      </div>
+      <div class="host-stat-card pearl-stat">
+        <div class="stat-value" id="stat-pearls">0</div>
+        <div class="stat-label">Pearl Bearers</div>
+      </div>
+      <div class="host-stat-card">
+        <div class="stat-value" id="stat-top-score">0</div>
+        <div class="stat-label">Top Score</div>
+      </div>
+    </div>
+
+    <div class="host-controls" id="host-controls">
+      <button class="btn btn-primary" id="start-btn">Start Round</button>
+      <button class="btn btn-gold" id="pause-btn" disabled>Pause</button>
+      <button class="btn btn-gold" id="pearl-btn" disabled>Trigger Pearl</button>
+      <button class="btn btn-gold" id="end-btn" disabled>End round</button>
+      <button class="btn btn-danger" id="reset-btn" disabled>Reset</button>
+      <button class="btn btn-danger" id="close-room-btn">Close room</button>
+    </div>
+
+    <div class="host-leaderboard" id="host-leaderboard">
+      <h3>Leaderboard</h3>
+      <div id="host-lb-rows">
+        <div style="color:var(--text-dim);text-align:center;padding:20px;">Waiting for players...</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/host.js"></script>
+</body>
+</html>

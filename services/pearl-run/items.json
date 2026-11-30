@@ -1,0 +1,85 @@
+{
+  "items": [
+    { "id": "warm_cookie", "name": "Warm Cookie", "emoji": "🍪", "category": "comfort", "rarity": "common", "basePoints": 40, "setId": "snack", "effect": null, "flavor": "Fresh from the oven" },
+    { "id": "juice_box", "name": "Juice Box", "emoji": "🧃", "category": "comfort", "rarity": "common", "basePoints": 25, "setId": "snack", "flavor": "Perfectly cold" },
+    { "id": "granola_bar", "name": "Granola Bar", "emoji": "🥜", "category": "comfort", "rarity": "common", "basePoints": 30, "setId": "snack", "flavor": "Crunchy and sweet" },
+    { "id": "comfy_hoodie", "name": "Comfy Hoodie", "emoji": "🧥", "category": "comfort", "rarity": "uncommon", "basePoints": 60, "setId": null, "flavor": "Perfectly broken in" },
+    { "id": "sunday_nap", "name": "Sunday Nap Coupon", "emoji": "😴", "category": "comfort", "rarity": "rare", "basePoints": 80, "setId": null, "flavor": "Zzzzz..." },
+    { "id": "ice_cream", "name": "Ice Cream Cone", "emoji": "🍦", "category": "comfort", "rarity": "uncommon", "basePoints": 50, "setId": null, "flavor": "Two scoops, no drips" },
+    { "id": "pizza_slice", "name": "Pizza Slice", "emoji": "🍕", "category": "comfort", "rarity": "common", "basePoints": 35, "setId": null, "flavor": "Still hot" },
+    { "id": "hot_cocoa", "name": "Hot Cocoa", "emoji": "☕", "category": "comfort", "rarity": "uncommon", "basePoints": 45, "setId": null, "flavor": "Extra marshmallows" },
+
+    { "id": "golden_like", "name": "Golden Like Button", "emoji": "👍", "category": "social", "rarity": "uncommon", "basePoints": 50, "setId": "social", "effect": { "type": "buff_category", "category": "social", "bonus": 5 }, "flavor": "+5 per future Social item" },
+    { "id": "meme_sticker", "name": "Meme Sticker Pack", "emoji": "😂", "category": "social", "rarity": "common", "basePoints": 20, "setId": "social", "flavor": "Dank and wholesome" },
+    { "id": "group_chat", "name": "Group Chat Invite", "emoji": "💬", "category": "social", "rarity": "rare", "basePoints": 80, "setId": "social", "flavor": "You're in the group" },
+    { "id": "inside_joke", "name": "Inside Joke Pass", "emoji": "🤭", "category": "social", "rarity": "uncommon", "basePoints": 30, "setId": null, "effect": { "type": "group_bonus", "threshold": 3, "bonus": 20 }, "flavor": "If 3+ players have this, everyone gets +20" },
+    { "id": "front_row", "name": "Front Row Seat", "emoji": "🎟️", "category": "social", "rarity": "rare", "basePoints": 70, "setId": null, "flavor": "Best seat in the house" },
+    { "id": "high_five", "name": "Epic High Five", "emoji": "🙌", "category": "social", "rarity": "common", "basePoints": 25, "setId": null, "flavor": "Perfectly timed" },
+    { "id": "friendship_bracelet", "name": "Friendship Bracelet", "emoji": "📿", "category": "social", "rarity": "uncommon", "basePoints": 45, "setId": null, "flavor": "Handmade with care" },
+
+    { "id": "practice_badge", "name": "Practice Badge", "emoji": "🏅", "category": "skill", "rarity": "common", "basePoints": 20, "setId": null, "effect": { "type": "double_next_category", "category": "skill" }, "flavor": "Doubles next Skill item" },
+    { "id": "speed_shoes", "name": "Speedrunning Shoes", "emoji": "👟", "category": "skill", "rarity": "uncommon", "basePoints": 10, "setId": null, "effect": { "type": "faster_offers" }, "flavor": "Offers arrive faster" },
+    { "id": "focus_potion", "name": "Focus Potion", "emoji": "🧪", "category": "skill", "rarity": "rare", "basePoints": 0, "setId": null, "effect": { "type": "better_offers", "count": 3 }, "flavor": "Next 3 offers show 4 choices" },
+    { "id": "brain_boost", "name": "Brain Boost", "emoji": "🧠", "category": "skill", "rarity": "uncommon", "basePoints": 35, "setId": null, "flavor": "Big brain energy" },
+    { "id": "lucky_coin", "name": "Lucky Coin", "emoji": "🪙", "category": "skill", "rarity": "rare", "basePoints": 15, "setId": null, "effect": { "type": "luck_boost" }, "flavor": "Better rarity on next items" },
+    { "id": "level_up", "name": "Level Up Star", "emoji": "⭐", "category": "skill", "rarity": "uncommon", "basePoints": 40, "setId": null, "flavor": "You leveled up!" },
+
+    { "id": "homework_done", "name": "Homework Done Early", "emoji": "📝", "category": "responsibility", "rarity": "uncommon", "basePoints": 60, "setId": "school", "flavor": "Freedom tastes sweet" },
+    { "id": "chore_streak", "name": "Chore Streak", "emoji": "🧹", "category": "responsibility", "rarity": "rare", "basePoints": 30, "setId": null, "effect": { "type": "points_per_minute", "perMinute": 10 }, "flavor": "+10 points per minute" },
+    { "id": "service_token", "name": "Service Token", "emoji": "💛", "category": "responsibility", "rarity": "common", "basePoints": 20, "setId": null, "effect": { "type": "cosmetic_after_n", "count": 3, "cosmetic": "glow" }, "flavor": "Collect 3 for a glow!" },
+    { "id": "pencil", "name": "Sharp Pencil", "emoji": "✏️", "category": "responsibility", "rarity": "common", "basePoints": 15, "setId": "school", "flavor": "Freshly sharpened" },
+    { "id": "backpack", "name": "Cool Backpack", "emoji": "🎒", "category": "responsibility", "rarity": "uncommon", "basePoints": 45, "setId": "school", "flavor": "Fits everything" },
+    { "id": "clean_room", "name": "Clean Room Badge", "emoji": "🛏️", "category": "responsibility", "rarity": "uncommon", "basePoints": 50, "setId": null, "flavor": "Mom would be proud" },
+    { "id": "on_time", "name": "On Time Award", "emoji": "⏰", "category": "responsibility", "rarity": "common", "basePoints": 25, "setId": null, "flavor": "Not a minute late" },
+    { "id": "good_example", "name": "Good Example", "emoji": "🌟", "category": "responsibility", "rarity": "rare", "basePoints": 65, "setId": null, "flavor": "Others look up to you" },
+
+    { "id": "quiet_prayer", "name": "Quiet Prayer Note", "emoji": "🙏", "category": "holy", "rarity": "common", "basePoints": 25, "setId": null, "effect": { "type": "conditional_bonus", "condition": "inventory_not_full", "bonus": 25 }, "flavor": "+25 if inventory not full" },
+    { "id": "scripture_highlight", "name": "Scripture Highlight", "emoji": "📖", "category": "holy", "rarity": "uncommon", "basePoints": 35, "setId": null, "effect": { "type": "sacrifice_bonus", "perDrop": 5 }, "flavor": "+5 per item you drop later" },
+    { "id": "hymn_stuck", "name": "Hymn Stuck in Head", "emoji": "🎵", "category": "holy", "rarity": "common", "basePoints": 20, "setId": null, "flavor": "Can't stop humming it" },
+    { "id": "temple_picture", "name": "Temple Picture", "emoji": "🏛️", "category": "holy", "rarity": "uncommon", "basePoints": 40, "setId": null, "flavor": "Beautiful reminder" },
+    { "id": "kind_word", "name": "Kind Word", "emoji": "💝", "category": "holy", "rarity": "common", "basePoints": 30, "setId": null, "flavor": "Spoken at the right time" },
+    { "id": "testimony_spark", "name": "Testimony Spark", "emoji": "🔥", "category": "holy", "rarity": "rare", "basePoints": 55, "setId": null, "flavor": "A warm feeling inside" },
+
+    { "id": "trophy", "name": "Shiny Trophy", "emoji": "🏆", "category": "skill", "rarity": "rare", "basePoints": 75, "setId": null, "flavor": "First place!" },
+    { "id": "video_game", "name": "New Video Game", "emoji": "🎮", "category": "comfort", "rarity": "rare", "basePoints": 70, "setId": null, "flavor": "Just released today" },
+    { "id": "puppy_photo", "name": "Puppy Photo", "emoji": "🐶", "category": "comfort", "rarity": "uncommon", "basePoints": 35, "setId": null, "flavor": "Look at that face" },
+    { "id": "gold_star", "name": "Gold Star", "emoji": "🌟", "category": "skill", "rarity": "common", "basePoints": 30, "setId": null, "flavor": "Teacher approved" },
+    { "id": "camping_trip", "name": "Camping Trip Pass", "emoji": "⛺", "category": "social", "rarity": "rare", "basePoints": 85, "setId": null, "flavor": "Adventure awaits" },
+    { "id": "art_supplies", "name": "Art Supplies Kit", "emoji": "🎨", "category": "skill", "rarity": "uncommon", "basePoints": 40, "setId": null, "flavor": "All the colors" },
+    { "id": "birthday_invite", "name": "Birthday Party Invite", "emoji": "🎂", "category": "social", "rarity": "uncommon", "basePoints": 55, "setId": null, "flavor": "You're invited!" },
+    { "id": "snow_day", "name": "Snow Day", "emoji": "❄️", "category": "comfort", "rarity": "rare", "basePoints": 90, "setId": null, "flavor": "School's cancelled!" }
+  ],
+  "sets": {
+    "snack": {
+      "name": "Snack Set",
+      "emoji": "🍽️",
+      "items": ["warm_cookie", "juice_box", "granola_bar"],
+      "bonus": 200,
+      "flavor": "The perfect snack combo!"
+    },
+    "school": {
+      "name": "School Set",
+      "emoji": "🎓",
+      "items": ["homework_done", "pencil", "backpack"],
+      "bonus": 250,
+      "flavor": "Ready for class!"
+    },
+    "social": {
+      "name": "Social Set",
+      "emoji": "🫂",
+      "items": ["golden_like", "meme_sticker", "group_chat"],
+      "bonus": 300,
+      "flavor": "Ultimate social butterfly!"
+    }
+  },
+  "rarityWeights": {
+    "common": 60,
+    "uncommon": 30,
+    "rare": 10
+  },
+  "rarityColors": {
+    "common": "#a0a0a0",
+    "uncommon": "#4CAF50",
+    "rare": "#FFD700"
+  }
+}

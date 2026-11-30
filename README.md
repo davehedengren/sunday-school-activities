@@ -2,10 +2,12 @@
 
 [Open the teacher page](https://sunday-school-activities.dave852.chatgpt.site/)
 
-These games and printables give a class a shared experience to discuss. Each phone game opens in a browser and can be played by one student or by two sharing a device.
+These games and printables give a class a shared experience to discuss. Students can play individual games on a phone. For multiplayer games, the teacher opens a room and students join from their own devices.
 
 | Activity | In class |
 | --- | --- |
+| [Scripture Maze](https://sunday-school-activities.dave852.chatgpt.site/games/scripture-maze/) | Use the direction buttons or keyboard to reach the gold square. Try revealing the walls with each book separately, then ask what students could see with both. |
+| [Host Pearl Run](https://pearl-run-production.up.railway.app/host) · [Join a room](https://pearl-run-production.up.railway.app/) | Students collect treasures before a merchant visits. After the round, ask which item was hardest to give up. Read Matthew 13:45–46. |
 | [Anxiously Engaged](https://sunday-school-activities.dave852.chatgpt.site/games/anxiously-engaged/) | Give students two minutes to see how many points they can earn. Afterward, ask what they noticed on the way to work. Read Doctrine and Covenants 58:26–28. |
 | [Hidden Good](https://sunday-school-activities.dave852.chatgpt.site/games/hidden-good/) | Begin with Genesis 50:20. Solve four puzzles tracing Joseph’s story backward, then discuss what he could see at the end that he couldn’t see from prison. |
 | [Talk Me Through](https://talk-me-through-production.up.railway.app/#host) | One student sees a map and a teammate navigates the maze. Host a room for 2–20 students or [try it solo](https://talk-me-through-production.up.railway.app/#solo-tomb). The classroom server and offline kit are in the [game repository](https://github.com/davehedengren/talk-me-through). |
@@ -19,4 +21,4 @@ From the repository root, run the following command, then open <http://localhost
 python3 -m http.server 8000
 ```
 
-The homepage, both phone games, and the PDF are static files. Each game folder includes instructions for teachers. The multiplayer game runs on its linked classroom server.
+The homepage, three individual games, and the PDF are static files. Each individual game folder includes instructions for teachers. For local multiplayer, follow the [Pearl Run server instructions](services/pearl-run/README.md) or use the [Talk Me Through classroom kit](https://github.com/davehedengren/talk-me-through).

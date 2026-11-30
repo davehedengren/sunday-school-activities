@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Pearl Run</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <!-- Toast container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- ── Join Screen ─────────────────────────────────────────────────────── -->
+  <div class="screen active" id="join-screen">
+    <div class="game-title">Pearl Run</div>
+    <div class="game-subtitle">What would you trade for the Pearl of Great Price?</div>
+
+    <div class="join-form">
+      <input type="text" id="room-code-input" aria-label="Room code" placeholder="Room Code" maxlength="4" autocomplete="off" autocapitalize="characters">
+      <input type="text" id="name-input" class="name-input" aria-label="Nickname" placeholder="Nickname (optional)" maxlength="16" autocomplete="off">
+    </div>
+
+    <div class="avatar-picker" id="avatar-picker"></div>
+
+    <button class="btn btn-primary" id="join-btn" disabled>Join Game</button>
+    <a class="host-entry" href="/host">Host a game</a>
+  </div>
+
+  <!-- ── Lobby Screen ────────────────────────────────────────────────────── -->
+  <div class="screen" id="lobby-screen">
+    <div class="game-title">Pearl Run</div>
+    <div class="room-code-display" id="lobby-code"></div>
+    <div class="lobby-players" id="lobby-players"></div>
+    <div class="waiting-text">Waiting for host to start...</div>
+  </div>
+
+  <!-- ── Game Screen ─────────────────────────────────────────────────────── -->
+  <div class="screen" id="game-screen">
+    <!-- Top bar -->
+    <div class="top-bar">
+      <div class="timer-display" id="timer">6:00</div>
+      <div class="score-display" id="score">0 pts</div>
+      <div class="community-indicator" id="community-indicator">👥 <span id="community-count">0</span></div>
+      <button class="pearl-indicator" id="pearl-indicator" aria-label="View the merchant offer">🦪</button>
+    </div>
+    <!-- Pearl bearer banner (hidden until pearl acquired) -->
+    <div class="pearl-bearer-banner" id="pearl-bearer-banner" style="display:none;">🦪 Pearl Bearer</div>
+
+    <!-- Offer area -->
+    <div class="offer-area">
+      <div class="offer-label" id="offer-label">Choose an item</div>
+      <div class="offer-cards" id="offer-cards"></div>
+      <button class="skip-btn" id="skip-btn">Skip this offer</button>
+    </div>
+
+    <!-- Inventory -->
+    <div class="inventory-section">
+      <div class="inventory-header">
+        <span class="inventory-title">Inventory</span>
+        <span class="inventory-count" id="inv-count">0 / 6</span>
+      </div>
+      <div class="inventory-grid" id="inventory-grid"></div>
+      <div class="set-progress" id="set-progress"></div>
+    </div>
+  </div>
+
+  <!-- ── Drop Modal ──────────────────────────────────────────────────────── -->
+  <div class="drop-modal" id="drop-modal">
+    <div class="drop-modal-content">
+      <div class="emoji" id="drop-emoji"></div>
+      <h3 id="drop-name"></h3>
+      <div class="drop-cost" id="drop-cost"></div>
+      <div class="drop-modal-buttons">
+        <button class="btn btn-cancel" id="drop-cancel">Keep</button>
+        <button class="btn btn-danger" id="drop-confirm">Let Go</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Pearl Event Overlay ─────────────────────────────────────────────── -->
+  <div class="pearl-overlay" id="pearl-overlay">
+    <div class="pearl-overlay-bg"></div>
+    <div class="pearl-icon-large">🦪</div>
+    <div class="pearl-title">The Merchant's Offer</div>
+    <div class="pearl-subtitle">"I have found a Pearl of Great Price... and it costs <strong>everything</strong>."</div>
+    <div class="pearl-timer" id="pearl-timer">30s remaining</div>
+    <div id="pearl-action-area"></div>
+    <button class="btn btn-close-pearl" id="close-pearl-btn">Not yet</button>
+  </div>
+
+  <!-- ── Trade Confirm Overlay ──────────────────────────────────────────── -->
+  <div class="trade-confirm-overlay" id="trade-confirm-overlay">
+    <div class="trade-confirm-content">
+      <h3 class="trade-confirm-title">Trade Everything for the Pearl?</h3>
+      <div class="trade-item-list" id="trade-item-list"></div>
+      <div class="trade-total-cost" id="trade-total-cost"></div>
+      <div class="trade-confirm-buttons">
+        <button class="btn btn-cancel" id="trade-cancel">Keep Items</button>
+        <button class="btn btn-pearl" id="trade-confirm">Trade All</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Celebration Overlay ─────────────────────────────────────────────── -->
+  <div class="celebration-overlay" id="celebration-overlay">
+    <div class="celebration-pearl">🦪</div>
+    <div class="celebration-title">Pearl Bearer</div>
+    <div class="celebration-subtitle">You traded everything... and gained the greatest treasure.</div>
+    <div class="celebration-perks" id="celebration-perks"></div>
+    <button class="btn btn-primary" id="celebration-close">Keep Playing</button>
+  </div>
+
+  <!-- ── Paused Overlay ──────────────────────────────────────────────────── -->
+  <div class="paused-overlay" id="paused-overlay">
+    <div class="paused-text">Game Paused</div>
+    <div class="paused-sub">Your teacher has something to say...</div>
+  </div>
+
+  <!-- ── End Screen ──────────────────────────────────────────────────────── -->
+  <div class="screen" id="end-screen">
+    <div class="end-title">Game Over!</div>
+    <div class="final-score" id="final-score">0</div>
+    <div id="pearl-badge-area"></div>
+    <div class="end-personal-stats" id="end-personal-stats"></div>
+    <div class="end-stats" id="end-stats"></div>
+    <div class="end-reflection" id="end-reflection"></div>
+    <div class="end-leaderboard" id="end-leaderboard"></div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/game.js"></script>
+</body>
+</html>

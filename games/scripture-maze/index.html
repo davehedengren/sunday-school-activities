@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101f26">
+  <title>Scripture Maze · The Strait and Narrow Way</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div>
+        <p class="eyebrow">Scripture Maze</p>
+        <h1>The Strait and Narrow Way</h1>
+      </div>
+      <div class="lives" aria-label="Hit points"><span>Hit points</span> <b id="hp">5 / 5</b></div>
+    </header>
+    <div class="layout">
+      <div class="board" id="board">
+        <canvas id="gameCanvas" role="img" aria-label="Maze with a white player, a green starting square and a gold goal.">Use the direction buttons to move through the maze.</canvas>
+        <div class="overlay" id="overlay">
+          <div class="prompt">
+            <h2 id="prompt-title">Find the gold square</h2>
+            <p id="prompt-text">Each book reveals a different set of walls. Bumping a wall costs one hit point.</p>
+            <button class="primary" id="start" type="button">Start maze</button>
+          </div>
+        </div>
+      </div>
+      <section class="controls" aria-label="Maze controls">
+        <div class="switches" role="group" aria-label="Reveal walls">
+          <button class="switch bible" id="bible" type="button" aria-pressed="false" disabled><span>Bible</span><small>Off</small></button>
+          <button class="switch bom" id="bom" type="button" aria-pressed="false" disabled><span>Book of Mormon</span><small>Off</small></button>
+        </div>
+        <div class="dpad" role="group" aria-label="Move one square">
+          <button type="button" data-direction="up" aria-label="Move up" disabled>↑</button>
+          <button type="button" data-direction="left" aria-label="Move left" disabled>←</button>
+          <button type="button" data-direction="down" aria-label="Move down" disabled>↓</button>
+          <button type="button" data-direction="right" aria-label="Move right" disabled>→</button>
+        </div>
+        <p id="notice" class="notice" role="status" aria-live="polite"></p>
+        <button class="restart" type="button" id="restart" disabled>Restart maze</button>
+        <p class="keys">Use arrow keys to move, B or M for the books, and R to restart.</p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
