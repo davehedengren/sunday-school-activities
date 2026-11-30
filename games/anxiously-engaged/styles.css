@@ -1,0 +1,678 @@
+/* Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    min-height: 100dvh; /* Use dynamic viewport height for mobile */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+}
+
+/* Game Container - Mobile First */
+.game-container {
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh; /* Dynamic viewport height for mobile */
+    background: white;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+    /* Remove border radius for full mobile experience */
+}
+
+/* UI Header - Mobile Optimized */
+.ui-header {
+    background: linear-gradient(90deg, #4CAF50, #45a049);
+    color: white;
+    padding: env(safe-area-inset-top, 20px) 20px 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: bold;
+    font-size: 16px;
+    min-height: 70px;
+}
+
+.ui-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    min-width: 80px;
+}
+
+.ui-stat label {
+    font-size: 12px;
+    margin-bottom: 4px;
+    opacity: 0.9;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.ui-stat span {
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+/* Game Area */
+.game-area {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+}
+
+.scene {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.scene-background {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 15%;
+}
+
+/* Home/Start Screen Background */
+.home-bg {
+    background-image: url('assets/backgrounds/alarm.webp');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    align-items: center;
+}
+
+/* Hide character sprite in home scene - background is complete */
+.home-bg .character {
+    display: none;
+}
+
+.street-bg {
+    background-image: url('assets/backgrounds/street_background.webp');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.office-bg {
+    background-image: url('assets/backgrounds/office_background.webp');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    align-items: center; /* Center the scene content */
+    justify-content: center;
+}
+
+/* Hide character sprite in office scene - background has characters built in */
+.office-bg .character {
+    display: none;
+}
+
+/* Character */
+.character {
+    width: 80px;
+    height: 100px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    position: absolute;
+    left: 5%;
+    bottom: 20%;
+    transition: all 0.5s ease;
+}
+
+/* Larger characters in street scene */
+.street-bg .character {
+    width: 180px;
+    height: 225px;
+}
+
+/* Character States */
+.character.idle {
+    background-image: url('assets/characters/main_character/walking_right.webp');
+}
+
+.character.walking-left {
+    background-image: url('assets/characters/main_character/walking_left.webp');
+}
+
+.character.walking-right {
+    background-image: url('assets/characters/main_character/walking_right.webp');
+}
+
+/* NPC */
+.npc {
+    width: 80px;
+    height: 100px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    position: absolute;
+    right: 5%;
+    bottom: 2%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* Larger NPCs in street scene */
+.street-bg .npc {
+    width: min(180px, 36%);
+    height: min(225px, 48%);
+}
+
+.npc:hover {
+    transform: scale(1.05);
+}
+
+.npc:active {
+    transform: scale(0.95);
+}
+
+/* NPC Sprite Classes */
+.npc.elderly_groceries {
+    background-image: url('assets/characters/npcs/elderly_with_groceries.webp');
+}
+
+.npc.child_bike {
+    background-image: url('assets/characters/npcs/child_with_bike.webp');
+}
+
+.npc.person_bags {
+    background-image: url('assets/characters/npcs/person_with_heavy_bags.webp');
+}
+
+.npc.lost_tourist {
+    background-image: url('assets/characters/npcs/lost_tourist.webp');
+}
+
+.npc.flat_tire {
+    background-image: url('assets/characters/npcs/person_with_flat_tire.webp');
+}
+
+.npc.dropped_papers {
+    background-image: url('assets/characters/npcs/person_with_dropped_papers.webp');
+}
+
+.npc.door_struggle {
+    background-image: url('assets/characters/npcs/person_struggling_with_door.webp');
+}
+
+.npc.dropped_wallet {
+    background-image: url('assets/characters/npcs/person_who_dropped_wallet.webp');
+}
+
+/* Controls - Mobile Touch Optimized */
+.controls {
+    background: #f5f5f5;
+    padding: 20px 20px calc(20px + env(safe-area-inset-bottom, 0px));
+    border-top: 2px solid #ddd;
+    min-height: 120px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.movement-controls, .work-controls, .transition-controls {
+    display: flex;
+    gap: 25px;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+.control-btn {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    border: none;
+    padding: 20px 35px;
+    font-size: 20px;
+    font-weight: 700;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    min-width: 140px;
+    min-height: 60px;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    touch-action: manipulation;
+}
+
+.control-btn:hover {
+    transform: scale(1.02);
+    opacity: 0.9;
+}
+
+.control-btn:active {
+    transform: scale(0.95);
+    opacity: 0.8;
+}
+
+/* Individual Button Styling */
+#start-day-btn {
+    min-width: 160px;
+}
+
+#restart-btn {
+    min-width: 160px;
+    min-height: 60px;
+}
+
+.work-btn {
+    background: linear-gradient(135deg, #FF9800, #F57C00);
+    font-size: 28px;
+    padding: 25px 50px;
+    min-width: 200px;
+    min-height: 80px;
+}
+
+.work-timer {
+    font-size: 18px;
+    font-weight: bold;
+    color: #666;
+    margin-top: 10px;
+}
+
+/* Dialogue Overlay - Mobile Optimized */
+.dialogue-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    padding: 20px;
+}
+
+.dialogue-box {
+    background: white;
+    border-radius: 20px;
+    padding: 40px 30px;
+    width: 100%;
+    max-width: 500px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+    text-align: center;
+}
+
+.npc-dialogue {
+    margin-bottom: 35px;
+}
+
+.npc-dialogue p {
+    font-size: 20px;
+    line-height: 1.5;
+    color: #333;
+    margin: 0;
+}
+
+.dialogue-buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.dialogue-btn {
+    padding: 18px 30px;
+    border: none;
+    border-radius: 25px;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    min-height: 60px;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    touch-action: manipulation;
+}
+
+.help-btn {
+    background: linear-gradient(135deg, #4CAF50, #45a049);
+    color: white;
+    order: 1;
+}
+
+.ignore-btn {
+    background: linear-gradient(135deg, #f44336, #d32f2f);
+    color: white;
+    order: 2;
+    border-radius: 25px; /* Keep rounded corners for ignore button */
+}
+
+.dialogue-btn:active {
+    transform: scale(0.98);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Anxiously Engaged Overlay - Mobile Optimized */
+.anxiously-engaged-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(76, 175, 80, 0.95);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 150;
+    padding: 20px;
+}
+
+.anxiously-engaged-box {
+    background: white;
+    border-radius: 25px;
+    padding: 40px 30px;
+    width: 100%;
+    max-width: 550px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    border: 3px solid #4CAF50;
+}
+
+.celebration-message h2 {
+    color: #4CAF50;
+    font-size: 28px;
+    margin-bottom: 25px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.celebration-message p {
+    font-size: 20px;
+    line-height: 1.5;
+    color: #333;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.celebration-message p:last-of-type {
+    margin-bottom: 35px;
+    color: #666;
+    font-style: italic;
+}
+
+.continue-btn {
+    background: linear-gradient(135deg, #4CAF50, #45a049);
+    color: white;
+    min-width: 200px;
+    min-height: 65px;
+    font-size: 20px;
+}
+
+/* End of Day Overlay - Mobile Optimized */
+.end-of-day-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(63, 81, 181, 0.95);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 140;
+    padding: 20px;
+}
+
+.end-of-day-box {
+    background: white;
+    border-radius: 25px;
+    padding: 40px 30px;
+    width: 100%;
+    max-width: 550px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    border: 3px solid #3F51B5;
+}
+
+.day-summary h2 {
+    color: #3F51B5;
+    font-size: 32px;
+    margin-bottom: 30px;
+    font-weight: 700;
+}
+
+.points-earned {
+    background: linear-gradient(135deg, #FFE082, #FFCC02);
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 30px;
+    border: 2px solid #FFD700;
+}
+
+.points-earned p {
+    font-size: 24px;
+    font-weight: 700;
+    color: #333;
+    margin: 0;
+}
+
+.points-earned span {
+    color: #F57C00;
+    font-size: 28px;
+}
+
+.evening-activity p {
+    font-size: 20px;
+    line-height: 1.5;
+    color: #555;
+    margin-bottom: 35px;
+    font-weight: 600;
+    font-style: italic;
+}
+
+.next-day-btn {
+    background: linear-gradient(135deg, #3F51B5, #303F9F);
+    color: white;
+    min-width: 200px;
+    min-height: 65px;
+    font-size: 20px;
+}
+
+/* Game End Overlay - Mobile Optimized */
+.game-end-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 200;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.game-end-box {
+    background: white;
+    border-radius: 25px;
+    padding: 40px 30px;
+    width: 100%;
+    max-width: 600px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    text-align: center;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.game-end-box h2 {
+    color: #4CAF50;
+    font-size: 32px;
+    margin-bottom: 30px;
+    font-weight: 700;
+}
+
+.final-stats {
+    margin-bottom: 30px;
+    border: 3px solid #ddd;
+    border-radius: 15px;
+    padding: 25px 20px;
+    background: #f9f9f9;
+}
+
+.stat-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.stat-line:last-child {
+    margin-bottom: 0;
+    font-size: 20px;
+    color: #4CAF50;
+    border-top: 2px solid #ddd;
+    padding-top: 15px;
+    margin-top: 15px;
+}
+
+.lesson-message {
+    background: linear-gradient(135deg, #FFE082, #FFCC02);
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 30px;
+    border: 2px solid #FFD700;
+}
+
+.lesson-message p {
+    font-size: 20px;
+    font-weight: 700;
+    color: #333;
+    margin: 0;
+    line-height: 1.4;
+}
+
+/* iPhone and Touch Optimizations */
+* {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Prevent double-tap zoom on iOS */
+button, .control-btn, .dialogue-btn {
+    touch-action: manipulation;
+}
+
+/* NPC Touch Optimization */
+.npc {
+    min-width: 60px;
+    min-height: 80px;
+    cursor: pointer;
+}
+
+/* Better touch targets for larger street NPCs - sizes set above */
+
+.npc:active {
+    transform: scale(0.95);
+}
+
+/* Character Display - Mobile Optimized Sizing */
+.character {
+    width: 80px;
+    height: 100px;
+}
+
+/* Desktop Overrides (for larger screens) */
+@media (min-width: 768px) {
+    .game-container {
+        width: 100%;
+        max-width: 800px;
+        height: 90vh;
+        border-radius: 20px;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+    }
+    
+    .ui-header {
+        padding: 20px;
+    }
+    
+    .dialogue-buttons {
+        flex-direction: row;
+        gap: 25px;
+    }
+    
+    .dialogue-btn {
+        min-width: 150px;
+    }
+} 
+/* Keep the controls reachable when a phone is narrow or held sideways. */
+.movement-controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 140px));
+    gap: 8px 16px;
+}
+
+.step-hint {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: #444;
+    font-size: 15px;
+}
+
+.movement-controls .control-btn {
+    min-width: 0;
+    width: 100%;
+    padding-inline: 12px;
+}
+
+.npc {
+    border: 0;
+    background-color: transparent;
+    touch-action: manipulation;
+}
+
+.street-bg .character {
+    max-height: 55%;
+    max-width: 38%;
+}
+
+.dialogue-box, .anxiously-engaged-box, .end-of-day-box, .game-end-box {
+    max-height: 100%;
+    overflow-y: auto;
+}
+
+@media (max-width: 380px) {
+    .controls { padding-inline: 12px; }
+    .work-controls { gap: 12px; }
+    .work-btn { min-width: 140px; }
+}
+
+@media (orientation: landscape) and (max-height: 550px) {
+    .game-container { height: 100dvh; border-radius: 0; }
+    .ui-header { min-height: 42px; padding-block: 4px; }
+    .ui-stat { flex-direction: row; gap: 7px; }
+    .ui-stat label { margin: 0; }
+    .controls { min-height: 68px; padding-block: 6px; }
+    .control-btn { min-height: 44px; padding: 10px 20px; }
+    .movement-controls { align-items: center; grid-template-columns: auto 110px 110px; }
+    .step-hint { grid-column: auto; }
+    .dialogue-box, .anxiously-engaged-box, .end-of-day-box, .game-end-box { padding: 16px 20px; }
+    .celebration-message p:last-of-type, .evening-activity p { margin-bottom: 15px; }
+}

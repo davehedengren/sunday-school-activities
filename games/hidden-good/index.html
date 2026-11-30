@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hidden Good</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <nav id="timeline-nav" class="hidden">
+      <div class="timeline-track">
+        <div class="timeline-node" data-level="1">
+          <div class="node-dot"></div>
+          <span class="node-label">The Dreamer</span>
+        </div>
+        <div class="timeline-connector"></div>
+        <div class="timeline-node" data-level="2">
+          <div class="node-dot"></div>
+          <span class="node-label">The Slave</span>
+        </div>
+        <div class="timeline-connector"></div>
+        <div class="timeline-node" data-level="3">
+          <div class="node-dot"></div>
+          <span class="node-label">The Prison</span>
+        </div>
+        <div class="timeline-connector"></div>
+        <div class="timeline-node" data-level="4">
+          <div class="node-dot"></div>
+          <span class="node-label">The Saving</span>
+        </div>
+      </div>
+    </nav>
+    <main id="screen-container"></main>
+  </div>
+  <script src="data.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
