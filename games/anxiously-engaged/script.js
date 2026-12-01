@@ -15,7 +15,8 @@ class AnxiouslyEngagedGame {
         
         // Character movement
         this.characterPosition = 5; // Start at left side (5%)
-        this.lastMovement = null; // Track last movement direction
+        this.lastMovement = null; // Last foot used
+        this.officeArrival = null;
         
         // NPC encounters
         this.encounters = [
@@ -120,6 +121,8 @@ class AnxiouslyEngagedGame {
             eveningMessage: document.getElementById('evening-message'),
             nextDayBtn: document.getElementById('next-day-btn'),
             
+            streetCharacter: document.getElementById('street-character'),
+            sodaSlot: document.querySelector('.soda-slot'),
             currentNpc: document.getElementById('current-npc')
         };
         
@@ -136,6 +139,11 @@ class AnxiouslyEngagedGame {
         this.elements.rightBtn.addEventListener('click', () => this.moveCharacter('right'));
         this.elements.workBtn.addEventListener('click', () => this.doWork());
         
+        const finishPour = event => {
+            if (event.animationName === 'serve-cup') this.elements.sodaSlot.classList.remove('serving');
+        };
+        this.elements.sodaSlot.addEventListener('animationend', finishPour);
+        this.elements.sodaSlot.addEventListener('animationcancel', finishPour);
         // Dialogue buttons
         this.elements.helpBtn.addEventListener('click', () => this.chooseHelp());
         this.elements.ignoreBtn.addEventListener('click', () => this.chooseIgnore());
@@ -210,8 +218,10 @@ class AnxiouslyEngagedGame {
     // State Management
     changeState(newState) {
         console.log(`Changing state from ${this.gameState} to ${newState}`);
+        clearTimeout(this.officeArrival);
         this.gameState = newState;
-        
+        this.elements.streetScene.inert = newState !== 'walking';
+
         // Hide all scenes and controls
         this.hideAllScenes();
         this.hideAllControls();
@@ -221,23 +231,23 @@ class AnxiouslyEngagedGame {
             case 'home':
                 this.elements.homeScene.style.display = 'block';
                 this.elements.transitionControls.style.display = 'flex';
-                // No character sprite needed - alarm background is complete
                 break;
             case 'walking':
                 this.elements.streetScene.style.display = 'block';
                 this.elements.movementControls.style.display = 'grid';
-                this.updateCharacterSprite('idle');
+                this.elements.streetCharacter.removeAttribute('data-foot');
                 this.updateCharacterPosition();
                 this.showRandomEncounter();
                 break;
             case 'working':
+                this.elements.sodaSlot.classList.remove('serving');
                 this.elements.officeScene.style.display = 'block';
                 this.elements.workControls.style.display = 'flex';
-                // No character sprite needed - office background has built-in characters
                 this.startWorkTimer();
                 break;
             case 'dialogue':
-                // Dialogue overlay handles its own display
+            case 'arriving':
+                this.elements.streetScene.style.display = 'block';
                 break;
             case 'gameEnd':
                 this.showGameEndScreen();
@@ -272,58 +282,22 @@ class AnxiouslyEngagedGame {
     }
     
     moveCharacter(direction) {
-        // Enforce alternating movement - can't move same direction twice
-        if (this.lastMovement === direction) {
-            console.log(`Can't move ${direction} twice in a row! Try the other direction.`);
-            return;
-        }
-        
-        console.log(`Moving ${direction}`);
+        if (this.gameState !== 'walking' || this.lastMovement === direction || this.characterPosition >= 95) return;
+
         this.lastMovement = direction;
-        
-        // Move character from left to right across screen
-        // Both left and right button presses move the character rightward (simulating walking steps)
         this.characterPosition = Math.min(95, this.characterPosition + 12);
-        
-        // Show appropriate walking sprite
-        if (direction === 'left') {
-            this.updateCharacterSprite('walking-left');
-        } else if (direction === 'right') {
-            this.updateCharacterSprite('walking-right');
-        }
-        
-        // Update character position on screen
+        this.elements.streetCharacter.dataset.foot = direction;
         this.updateCharacterPosition();
-        
-        // Check if character has reached the right side to go to work
+
         if (this.characterPosition >= 95) {
-            setTimeout(() => {
-                if (this.gameState === 'walking') {
-                    this.reachOffice();
-                }
-            }, 500); // Small delay for smooth transition
+            this.officeArrival = setTimeout(() => this.reachOffice(), 500);
         }
     }
-    
-    // Character sprite management
-    updateCharacterSprite(spriteClass) {
-        const characters = document.querySelectorAll('.character');
-        characters.forEach(character => {
-            // Remove all sprite classes
-            character.classList.remove('idle', 'walking-left', 'walking-right');
-            // Add the new sprite class
-            character.classList.add(spriteClass);
-        });
-    }
-    
-    // Update character position on screen
+
     updateCharacterPosition() {
-        const characters = document.querySelectorAll('.character');
-        characters.forEach(character => {
-            character.style.left = `${this.characterPosition}%`;
-        });
+        this.elements.streetCharacter.style.setProperty('--travel', this.characterPosition + '%');
     }
-    
+
     reachOffice() {
         this.hideEncounter();
         this.changeState('working');
@@ -335,10 +309,16 @@ class AnxiouslyEngagedGame {
     }
     
     doWork() {
+        if (this.gameState !== 'working' || this.workStartTime === null) return;
+
         this.workPoints += 1;
         this.score += 1;
         this.dailyScore += 1;
-        console.log('Working... +1 point');
+        const slot = this.elements.sodaSlot;
+        // Rapid taps all score. Let the current cup reach the customer before serving another.
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            slot.classList.add('serving');
+        }
     }
     
     endWorkDay() {
@@ -371,6 +351,7 @@ class AnxiouslyEngagedGame {
             // Clear previous NPC classes and add current encounter class
             this.elements.currentNpc.className = 'npc';
             this.elements.currentNpc.classList.add(this.currentEncounter.id);
+            this.elements.currentNpc.setAttribute('aria-label', 'Talk to ' + this.currentEncounter.name.toLowerCase());
             this.elements.currentNpc.style.display = 'block';
             
             console.log(`Showing encounter: ${this.currentEncounter.name}`);
@@ -407,14 +388,9 @@ class AnxiouslyEngagedGame {
     
     closeDialogue() {
         this.elements.dialogueOverlay.style.display = 'none';
-        this.changeState('walking');
-        
-        // Continue to office after dialogue
-        setTimeout(() => {
-            if (this.gameState === 'walking') {
-                this.reachOffice();
-            }
-        }, 1000);
+        this.hideEncounter();
+        this.changeState('arriving');
+        this.officeArrival = setTimeout(() => this.reachOffice(), 1000);
     }
     
     showAnxiouslyEngagedScreen() {

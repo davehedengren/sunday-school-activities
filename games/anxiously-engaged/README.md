@@ -13,3 +13,5 @@ Read Doctrine and Covenants 58:26–28 together. Invite students to name one nee
 ## Run the game
 
 Open `index.html` in a recent browser. For local HTTP preview, run `python3 -m http.server 8000` in the directory containing that file and open `http://localhost:8000/`. The game uses local HTML, CSS, JavaScript, and artwork. Scores last for the current round.
+
+[Artwork, animation timing and source prompts](../../docs/anxiously-engaged/art-direction.md)
