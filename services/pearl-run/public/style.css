@@ -605,10 +605,10 @@ button {
 .pearl-overlay-bg {
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse at center, rgba(192, 132, 252, 0.2) 0%, rgba(15, 15, 26, 0.95) 70%);
+  background: radial-gradient(ellipse at center, rgba(192, 132, 252, 0.2) 0%, transparent 70%), var(--bg);
 }
 
-.pearl-overlay > * {
+.pearl-overlay > :not(.pearl-overlay-bg) {
   position: relative;
   z-index: 1;
 }

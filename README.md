@@ -2,7 +2,7 @@
 
 [Open the teacher page](https://sunday-school-activities.dave852.chatgpt.site/)
 
-These games and printables give a class a shared experience to discuss. Students can play individual games on a phone. For multiplayer games, the teacher opens a room and students join from their own devices.
+The teacher page includes two gameplay screenshots and teaching notes for each of the five games, plus a printable knot lesson. Students can play individual games on a phone. For multiplayer games, the teacher opens a room and students join from their own devices.
 
 | Activity | In class |
 | --- | --- |

@@ -3,87 +3,181 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f4ec">
-  <meta name="description" content="Play Scripture Maze, Anxiously Engaged, or Hidden Good on a phone. Host Pearl Run or Talk Me Through for a class, or print the knot object lesson.">
-  <title>Sunday School activities · Classroom games and printable lessons</title>
-  <link rel="stylesheet" href="assets/teacher.css">
+  <meta name="theme-color" content="#f8f5ed">
+  <meta name="description" content="Explore five Sunday School games in pictures. Play on one device, host a class, or download a printable object lesson.">
+  <title>Games &amp; object lessons · Sunday School activities</title>
+  <link rel="stylesheet" href="assets/teacher.css?v=gallery1">
+  <script src="assets/catalog.js?v=gallery1" defer></script>
 </head>
 <body>
-  <a class="skip" href="#activities">Skip to activities</a>
-  <header class="masthead">
-    <div class="wrap masthead-inner">
-      <span class="brand"><span class="brand-mark" aria-hidden="true">✳</span> Sunday School activities</span>
-      <nav aria-label="Activities">
-        <a href="#phone-games">Phone games</a>
-        <a href="#printable-lesson">Printable lesson</a>
-        <a href="https://github.com/davehedengren/sunday-school-activities" aria-label="Activity collection on GitHub">GitHub <span aria-hidden="true">↗</span></a>
-      </nav>
+  <a class="skip" href="#phone-games">Skip to activities</a>
+  <header class="masthead"><div class="wrap masthead-inner">
+    <a class="brand" href="./"><span class="book-mark" aria-hidden="true"></span>Sunday School activities</a>
+    <nav aria-label="Resources"><a href="#printable-lesson">Printable lesson</a><a href="https://github.com/davehedengren/sunday-school-activities">GitHub <span aria-hidden="true">↗</span></a></nav>
+  </div></header>
+  <main class="wrap" id="activities">
+    <div class="intro">
+      <h1>Games <em>&amp;</em> object lessons</h1>
+      <p>Pick an activity for one device or the whole class. See it in play, then open the teaching notes for setup and a question to discuss.</p>
     </div>
-  </header>
-  <main id="activities" class="wrap">
-    <section class="hero" aria-labelledby="game-title">
-      <div class="hero-copy">
-        <p class="category"><span class="rule"></span>Cooperative game</p>
-        <h1 id="game-title">Talk Me <br>Through</h1>
-        <p class="intro">One student has the map. Another carries the lamp. Can they talk each other through the tomb?</p>
-        <div class="game-actions">
-          <a class="button" href="https://talk-me-through-production.up.railway.app/#host">Host a classroom game <span aria-hidden="true">→</span></a>
-          <a class="text-link" href="https://talk-me-through-production.up.railway.app/#solo-tomb">Try solo practice</a>
-        </div>
-        <p class="setup">For 2–20 students. Open the host screen on your computer, then have students scan the QR code with their phones.</p>
-        <a class="source-link" href="https://github.com/davehedengren/talk-me-through">Talk Me Through on GitHub <span aria-hidden="true">↗</span></a>
-      </div>
-      <figure class="cover">
-        <img src="assets/lamplighters-tomb.webp" width="1360" height="907" alt="A torchlit passage between painted stone columns leads to the golden doorway of the tomb." fetchpriority="high">
-        <figcaption>The Lamplighter’s Tomb</figcaption>
-      </figure>
-    </section>
-    <section class="phone-games" id="phone-games" aria-labelledby="phone-title">
-      <h2 id="phone-title">Play on a phone</h2>
-      <div class="phone-grid">
-        <a class="phone-game" href="/games/scripture-maze/" aria-labelledby="maze-name maze-play">
-          <p class="category">Bible &amp; Book of Mormon</p>
-          <h3 id="maze-name">Scripture Maze</h3>
-          <p>Find your way to the gold square. Each book reveals different walls. What can you see when you open both?</p>
-          <span class="play" id="maze-play">Play the maze <span aria-hidden="true">→</span></span>
+    <div id="phone-games"></div>
+    <div class="filters" data-filters hidden role="group" aria-label="Filter activities by format">
+      <button type="button" data-filter="all" aria-label="All activities" aria-pressed="true">All</button>
+      <button type="button" data-filter="individual" aria-pressed="false">Individual</button>
+      <button type="button" data-filter="multiplayer" aria-pressed="false">Multiplayer</button>
+      <button type="button" data-filter="printable" aria-pressed="false">Printable</button>
+    </div>
+    <p class="sr-only" id="filter-status" role="status"></p>
+    <div class="activity-grid">
+      <article class="activity" id="talk-me-through" data-format="multiplayer" aria-labelledby="talk-me-through-title">
+        <a class="screenshot" href="assets/play/talk-me-through.webp" data-second-src="assets/play/talk-me-through-2.webp"
+           data-caption="The Navigator holds an oil lamp in a torchlit passage and waits for directions." data-second-caption="The Guide can see the junctions, gates, and relics on a map of the tomb." aria-label="View two screenshots of Talk Me Through">
+          <img src="assets/play/talk-me-through.webp" alt="The Navigator holds an oil lamp in a torchlit passage and waits for directions." width="1200" height="800" decoding="async">
+          <span class="view-tag" aria-hidden="true"><i></i> 2 screenshots</span>
         </a>
-        <article class="phone-game" aria-labelledby="pearl-name">
-          <p class="category">Matthew 13:45–46 · Multiplayer</p>
-          <h3 id="pearl-name">Pearl Run</h3>
-          <p>Start a room and share its code. Students collect treasures on their phones, then decide what they would give for one pearl.</p>
-          <div class="pearl-actions">
-            <a class="button" href="https://pearl-run-production.up.railway.app/host">Host Pearl Run</a>
-            <a class="text-link" href="https://pearl-run-production.up.railway.app/">Join a room</a>
+        <div class="copy">
+          <p class="meta"><span>Multiplayer</span><span>2–20 students</span></p>
+          <h2 id="talk-me-through-title">Talk Me Through</h2>
+          <p class="description">One partner has the map. The other carries the lamp. Talk each other through a maze of torchlit passages to light the brazier.</p>
+          <div class="actions">
+            <a class="primary" href="https://talk-me-through-production.up.railway.app/#host" aria-label="Host game · Talk Me Through">Host game</a>
+            <a class="secondary" href="https://talk-me-through-production.up.railway.app/#join" aria-label="Join room · Talk Me Through">Join room</a>
+            <a class="secondary" href="https://talk-me-through-production.up.railway.app/#solo-tomb" aria-label="Try solo · Talk Me Through">Try solo</a>
           </div>
-        </article>
-        <a class="phone-game" href="/games/anxiously-engaged/" aria-labelledby="engaged-name engaged-play">
-          <p class="category">D&amp;C 58:26–28</p>
-          <h3 id="engaged-name">Anxiously Engaged</h3>
-          <p>You have two minutes to get to work. Who will you meet on the way?</p>
-          <span class="play" id="engaged-play">Play game <span aria-hidden="true">→</span></span>
+        </div>
+        <details class="notes">
+          <summary>Teaching notes</summary>
+          <dl>
+            <dt>Set up</dt><dd>Open the host screen on a computer. Students scan the room code on their phones. Assign teams, then give them a practice run in the Lamp Room.</dd>
+            <dt>Connect</dt><dd>Listening and guidance</dd>
+            <dt>Ask the class</dt><dd>What did your partner say that helped you picture something only they could see?</dd>
+          </dl>
+        </details>
+      </article>
+      <article class="activity" id="anxiously-engaged" data-format="individual" aria-labelledby="anxiously-engaged-title">
+        <a class="screenshot" href="assets/play/anxiously-engaged.webp" data-second-src="assets/play/anxiously-engaged-2.webp"
+           data-caption="A person stops to gather dropped papers on the way to work." data-second-caption="At the soda counter, the player can earn work points before time runs out." aria-label="View two screenshots of Anxiously Engaged">
+          <img src="assets/play/anxiously-engaged.webp" alt="A person stops to gather dropped papers on the way to work." width="1200" height="800" decoding="async">
+          <span class="view-tag" aria-hidden="true"><i></i> 2 screenshots</span>
         </a>
-        <a class="phone-game" href="/games/hidden-good/" aria-labelledby="hidden-name hidden-play">
-          <p class="category">Genesis 50:20</p>
-          <h3 id="hidden-name">Hidden Good</h3>
-          <p>Solve four puzzles in reverse, tracing Joseph’s journey from saving his family back to his dreams.</p>
-          <span class="play" id="hidden-play">Play game <span aria-hidden="true">→</span></span>
+        <div class="copy">
+          <p class="meta"><span>Individual</span><span>2 minutes</span></p>
+          <h2 id="anxiously-engaged-title">Anxiously Engaged</h2>
+          <p class="description">The alarm rings. Get to work and earn as many points as you can before the timer ends. Keep an eye on the people you pass.</p>
+          <div class="actions">
+            <a class="primary" href="/games/anxiously-engaged/" aria-label="Play game · Anxiously Engaged">Play game</a>
+          </div>
+        </div>
+        <details class="notes">
+          <summary>Teaching notes</summary>
+          <dl>
+            <dt>Set up</dt><dd>Give each student or pair a phone. Start by saying, “See how many points you can earn.” Save the discussion for the end of the round.</dd>
+            <dt>Connect</dt><dd>Doctrine and Covenants 58:26–28</dd>
+            <dt>Ask the class</dt><dd>What did you walk past because you thought the assignment was to get to work?</dd>
+          </dl>
+        </details>
+      </article>
+      <article class="activity" id="pearl-run" data-format="multiplayer" aria-labelledby="pearl-run-title">
+        <a class="screenshot" href="assets/play/pearl-run.webp" data-second-src="assets/play/pearl-run-2.webp"
+           data-caption="The player chooses among Good Example, Art Supplies Kit, and Speedrunning Shoes." data-second-caption="The merchant offers the pearl in exchange for the player’s Comfy Hoodie." aria-label="View two screenshots of Pearl Run">
+          <img src="assets/play/pearl-run.webp" alt="The player chooses among Good Example, Art Supplies Kit, and Speedrunning Shoes." width="1200" height="800" loading="lazy">
+          <span class="view-tag" aria-hidden="true"><i></i> 2 screenshots</span>
         </a>
-      </div>
-    </section>
-    <section class="lesson" id="printable-lesson" aria-labelledby="lesson-title">
-      <img class="scroll-photo" src="assets/scroll.webp" width="720" height="402" alt="An old scroll rests in a shaft of sunlight." loading="lazy">
-      <div class="lesson-copy">
-        <p class="category">Printable object lesson</p>
-        <h2 id="lesson-title">The Knot You Can’t Tie</h2>
-        <p>Give each student a cord and challenge them to tie a knot without letting go. A scroll hidden under each chair leads into Josiah’s rediscovery of the book of the law.</p>
-        <p class="lesson-details"><b>20 minutes</b><span aria-hidden="true">·</span>2 Kings 22:8–11</p>
-        <p class="supplies"><b>Bring</b> a metre of soft cord per student, printed scroll cards and tape.</p>
-      </div>
-      <a class="download" href="downloads/the-knot-you-cant-tie.pdf" download>
-        <span>Download lesson <span aria-hidden="true">↓</span></span>
-        <small>PDF with printable scroll cards</small>
-      </a>
-    </section>
+        <div class="copy">
+          <p class="meta"><span>Multiplayer</span><span>3–8 minutes</span></p>
+          <h2 id="pearl-run-title">Pearl Run</h2>
+          <p class="description">Choose which treasures to keep as new offers arrive. When the merchant appears, the price of a single pearl is everything you have collected.</p>
+          <div class="actions">
+            <a class="primary" href="https://pearl-run-production.up.railway.app/host" aria-label="Host game · Pearl Run">Host game</a>
+            <a class="secondary" href="https://pearl-run-production.up.railway.app/" aria-label="Join room · Pearl Run">Join room</a>
+          </div>
+        </div>
+        <details class="notes">
+          <summary>Teaching notes</summary>
+          <dl>
+            <dt>Set up</dt><dd>Open a host room and share its code with up to 30 players. Students join on their phones. The default round lasts six minutes, and you can pause it for discussion.</dd>
+            <dt>Connect</dt><dd>Matthew 13:45–46</dd>
+            <dt>Ask the class</dt><dd>Which good thing was hardest to give up? What made the pearl worth it to you?</dd>
+          </dl>
+        </details>
+      </article>
+      <article class="activity" id="hidden-good" data-format="individual" aria-labelledby="hidden-good-title">
+        <a class="screenshot" href="assets/play/hidden-good.webp" data-second-src="assets/play/hidden-good-2.webp"
+           data-caption="Three events trace Joseph’s rescue of his family back to the grain stored before the famine." data-second-caption="Two gold lines connect skills Joseph used in Egypt with his earlier work in Potiphar’s household." aria-label="View two screenshots of Hidden Good">
+          <img src="assets/play/hidden-good.webp" alt="Three events trace Joseph’s rescue of his family back to the grain stored before the famine." width="1200" height="800" loading="lazy">
+          <span class="view-tag" aria-hidden="true"><i></i> 2 screenshots</span>
+        </a>
+        <div class="copy">
+          <p class="meta"><span>Individual</span><span>4 puzzles</span></p>
+          <h2 id="hidden-good-title">Hidden Good</h2>
+          <p class="description">Start at the end of Joseph’s story, with his family safe from famine. Solve four puzzles to trace how he got there.</p>
+          <div class="actions">
+            <a class="primary" href="/games/hidden-good/" aria-label="Play game · Hidden Good">Play game</a>
+          </div>
+        </div>
+        <details class="notes">
+          <summary>Teaching notes</summary>
+          <dl>
+            <dt>Set up</dt><dd>Students can play alone or in pairs on one device. Read Genesis 50:20 together, then choose “Trace the Thread” to begin working backward.</dd>
+            <dt>Connect</dt><dd>Genesis 50:20</dd>
+            <dt>Ask the class</dt><dd>What could Joseph see when he met his brothers again that he couldn’t see from prison?</dd>
+          </dl>
+        </details>
+      </article>
+      <article class="activity" id="scripture-maze" data-format="individual" aria-labelledby="scripture-maze-title">
+        <a class="screenshot" href="assets/play/scripture-maze.webp" data-second-src="assets/play/scripture-maze-2.webp"
+           data-caption="Both books are open, revealing red and blue walls around the white player." data-second-caption="At the same spot, only the Bible’s red walls are visible." aria-label="View two screenshots of Scripture Maze">
+          <img src="assets/play/scripture-maze.webp" alt="Both books are open, revealing red and blue walls around the white player." width="1200" height="800" loading="lazy">
+          <span class="view-tag" aria-hidden="true"><i></i> 2 screenshots</span>
+        </a>
+        <div class="copy">
+          <p class="meta"><span>Individual</span><span>Touch or keyboard</span></p>
+          <h2 id="scripture-maze-title">Scripture Maze</h2>
+          <p class="description">Guide the white dot to the gold square. Each book reveals a different set of walls along the way.</p>
+          <div class="actions">
+            <a class="primary" href="/games/scripture-maze/" aria-label="Play game · Scripture Maze">Play game</a>
+          </div>
+        </div>
+        <details class="notes">
+          <summary>Teaching notes</summary>
+          <dl>
+            <dt>Set up</dt><dd>Start a maze on a phone or project one for the class. Try a few moves, turn on one book, then open both. Tap the arrows or use a keyboard to move.</dd>
+            <dt>Connect</dt><dd>The Bible and the Book of Mormon</dd>
+            <dt>Ask the class</dt><dd>Where would you have turned with just one book open? What changed when you could see both?</dd>
+          </dl>
+        </details>
+      </article>
+      <article class="activity" id="printable-lesson" data-format="printable" aria-labelledby="knot-title">
+        <a class="print-preview" href="downloads/the-knot-you-cant-tie.pdf" aria-label="Preview the two-page knot lesson PDF">
+          <img class="paper guide" src="assets/play/knot-teacher-guide.webp" alt="" width="603" height="780" loading="lazy">
+          <img class="paper scrolls" src="assets/play/knot-student-scrolls.webp" alt="" width="603" height="780" loading="lazy">
+          <span class="view-tag" aria-hidden="true">Preview PDF ↗</span>
+        </a>
+        <div class="copy">
+          <p class="meta"><span>Printable</span><span>20 minutes</span></p>
+          <h2 id="knot-title">The Knot You Can’t Tie</h2>
+          <p class="description">Can you tie a knot without letting go of either end of a cord? A scroll hidden under each chair holds the answer.</p>
+          <div class="actions"><a class="primary" href="downloads/the-knot-you-cant-tie.pdf" download>Download lesson</a></div>
+        </div>
+        <details class="notes">
+          <summary>Teaching notes</summary>
+          <dl>
+            <dt>Set up</dt><dd>Bring a metre of soft cord for each student and tape. Print one sheet of scroll cards for every three students. Cut them apart and tape a rolled scroll under each chair before class.</dd>
+            <dt>Connect</dt><dd>2 Kings 22:8–11</dd>
+            <dt>Ask the class</dt><dd>How long had the instructions been under your chair? What changed when you opened them?</dd>
+          </dl>
+        </details>
+      </article>
+    </div>
   </main>
+  <footer><div class="wrap footer-inner">
+    <a href="#activities">Back to activities ↑</a>
+    <div><a href="https://github.com/davehedengren/sunday-school-activities">Collection source</a><a href="https://github.com/davehedengren/talk-me-through">Talk Me Through source</a></div>
+  </div></footer>
+  <dialog id="play-viewer" aria-labelledby="viewer-title">
+    <div class="viewer-header"><h2 id="viewer-title">Gameplay screenshots</h2><button type="button" id="viewer-close" autofocus>Close <span aria-hidden="true">×</span></button></div>
+    <figure><img id="viewer-image" alt=""><figcaption id="viewer-caption"></figcaption></figure>
+    <div class="viewer-controls"><button type="button" id="viewer-prev" aria-label="Previous screenshot">← Previous</button><span id="viewer-count" aria-live="polite"></span><button type="button" id="viewer-next" aria-label="Next screenshot">Next →</button></div>
+  </dialog>
 </body>
 </html>
