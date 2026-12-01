@@ -6,8 +6,8 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Anxiously Engaged">
-    <meta name="theme-color" content="#4CAF50">
-    <title>Anxiously Engaged Game</title>
+    <meta name="theme-color" content="#193f39">
+    <title>Anxiously Engaged</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -15,15 +15,15 @@
         <!-- UI Header -->
         <div class="ui-header">
             <div class="ui-stat">
-                <label>Score:</label>
+                <span class="stat-label">Score</span>
                 <span id="score-display">0</span>
             </div>
             <div class="ui-stat">
-                <label>Day:</label>
+                <span class="stat-label">Day</span>
                 <span id="day-display">1</span>
             </div>
             <div class="ui-stat">
-                <label>Time:</label>
+                <span class="stat-label">Time</span>
                 <span id="timer-display">2:00</span>
             </div>
         </div>
@@ -32,21 +32,25 @@
         <div class="game-area" id="game-area">
             <!-- Game scenes will be rendered here -->
             <div class="scene" id="home-scene">
-                <div class="scene-background home-bg">
-                    <div class="character" id="main-character"></div>
-                </div>
+                <div class="scene-background home-bg"></div>
             </div>
             
             <div class="scene" id="street-scene" style="display: none;">
                 <div class="scene-background street-bg">
-                    <div class="character" id="street-character"></div>
+                    <div class="character" id="street-character" aria-hidden="true"><div class="stride"></div></div>
                     <button class="npc" id="current-npc" aria-label="Talk to this person" style="display: none;"></button>
                 </div>
             </div>
             
             <div class="scene" id="office-scene" style="display: none;">
                 <div class="scene-background office-bg">
-                    <div class="character" id="office-character"></div>
+                    <div class="counter" aria-hidden="true">
+                        <div class="soda-slot">
+                            <span class="soda-stream"></span>
+                            <img class="soda-cup" src="assets/characters/soda-cup.webp" alt="" draggable="false">
+                            <span class="serve-point">+1</span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -56,15 +60,15 @@
             <!-- Movement controls (shown during walking) -->
             <div class="movement-controls" id="movement-controls" style="display: none;">
                 <p class="step-hint">Alternate left and right to walk.</p>
-                <button class="control-btn" id="left-btn" aria-label="Move Left">LEFT</button>
-                <button class="control-btn" id="right-btn" aria-label="Move Right">RIGHT</button>
+                <button class="control-btn" id="left-btn">Left foot</button>
+                <button class="control-btn" id="right-btn">Right foot</button>
             </div>
             
             <!-- Work controls (shown during office) -->
             <div class="work-controls" id="work-controls" style="display: none;">
-                <button class="control-btn work-btn" id="work-btn" aria-label="Work Button">WORK</button>
+                <button class="control-btn work-btn" id="work-btn">Serve a soda</button>
                 <div class="work-timer">
-                    Work Timer: <span id="work-timer-display">10</span>s
+                    <span id="work-timer-display">10</span>s left on shift
                 </div>
             </div>
             
@@ -91,7 +95,7 @@
         <div class="anxiously-engaged-overlay" id="anxiously-engaged-overlay" style="display: none;">
             <div class="anxiously-engaged-box">
                 <div class="celebration-message">
-                    <h2>🎉 Way to be anxiously engaged in a good cause!</h2>
+                    <h2>Way to be anxiously engaged in a good cause!</h2>
                     <p>You feel great about who you are and become a more Christlike person.</p>
                     <p>But we still need to serve those sodas... let's get to work!</p>
                 </div>
